@@ -1,58 +1,302 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<div align="center">
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# KostNyaman
 
-## About Laravel
+**Satu dashboard untuk kamar, kontrak, tagihan, pengeluaran, dan laba kost.**
+Dengan asisten AI yang menjawab pertanyaan dari data kost Anda sendiri.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+[![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com)
+[![Filament](https://img.shields.io/badge/Filament-5-FDAE4B?style=flat-square)](https://filamentphp.com)
+[![PHP](https://img.shields.io/badge/PHP-8.3+-777BB4?style=flat-square&logo=php&logoColor=white)](https://php.net)
+[![Tailwind](https://img.shields.io/badge/Tailwind-3-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Tests](https://img.shields.io/badge/tests-34%20passed-2EA043?style=flat-square)](#pengujian)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+</div>
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Tentang proyek
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Aplikasi manajemen kost berbasis web untuk **pemilik dan pengelola kost** — bukan marketplace, bukan situs iklan kamar.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Masalah yang diselesaikan sederhana: pemilik kost biasanya mencatat penghuni di buku, menyimpan bukti transfer di WhatsApp, lalu menghitung laba dengan tangan setiap akhir bulan. KostNyaman memindahkan semuanya ke satu dashboard, dan menambahkan satu kemampuan baru — **bertanya langsung ke data**.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+> "Berapa piutang saya bulan ini?" — dijawab dari database, bukan dari ingatan.
 
-## Agentic Development
+---
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Tampilan
+
+**Landing page**
+
+![Landing page](docs/preview/landing.png)
+
+**Asisten AI**
+
+![Asisten AI](docs/preview/asisten-ai.png)
+
+**Dashboard pemilik kost**
+
+![Dashboard](docs/preview/dashboard.png)
+
+---
+
+## Fitur
+
+| Modul | Yang bisa dilakukan |
+|---|---|
+| **Properti** | Kelola satu kost atau beberapa cabang, dipisah per properti |
+| **Kamar** | Status kosong, terisi, booking, dan perbaikan |
+| **Kontrak sewa** | Masa sewa, deposit, dan riwayat penghuni per kamar |
+| **Tagihan** | Invoice, jatuh tempo, dan status lunas |
+| **Pengeluaran** | Biaya operasional per properti |
+| **Keluhan & perbaikan** | Keluhan penghuni diubah menjadi tiket kerja |
+| **Laporan keuangan** | Pemasukan, pengeluaran, dan laba bersih otomatis |
+| **Asisten AI** | Chat mengambang yang menjawab dari ringkasan data properti |
+
+**Sorotan teknis**
+
+- Isolasi data per pemilik kost lewat pivot `property_user` — satu pemilik tidak pernah melihat properti milik orang lain
+- Dua peran terpisah: admin platform dan pemilik kost, dengan menu yang berbeda
+- Dashboard berbeda isi untuk tiap peran (admin: statistik platform, pemilik: keuangan)
+- Asisten AI dibatasi per properti, dengan rate limit dan validasi panjang pesan
+- 34 test otomatis, termasuk test yang memastikan admin ditolak di seluruh halaman operasional
+
+---
+
+## Peran & hak akses
+
+| | Admin platform | Pemilik kost |
+|---|:---:|:---:|
+| Dashboard platform | Ya | Tidak |
+| Kelola akun pemilik kost | Ya | Tidak |
+| Properti, kamar, kontrak | Tidak | Ya (miliknya) |
+| Tagihan, pengeluaran, laporan | Tidak | Ya (miliknya) |
+| Keluhan & perbaikan | Tidak | Ya (miliknya) |
+| Asisten AI | Ya (statistik platform) | Ya (miliknya) |
+
+---
+
+## Teknologi
+
+| Lapisan | Dipakai |
+|---|---|
+| Framework | Laravel 13 |
+| Panel admin | Filament 5 + Livewire 3 |
+| Frontend | Tailwind CSS 3, Vite 8, Alpine.js |
+| Database | MySQL 8 / MariaDB 10.4+ (SQLite untuk mencoba cepat) |
+| AI | Groq API — model `openai/gpt-oss-120b` |
+| Pengujian | PHPUnit 12 |
+
+---
+
+## Persyaratan
+
+Pastikan sudah terpasang:
+
+- **PHP 8.3+** dengan ekstensi `pdo`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype`, `json`, `bcmath`, `fileinfo`
+- **Composer 2**
+- **Node.js 20+** dan npm
+- **MySQL 8 / MariaDB** — opsional, bisa memakai SQLite
+
+Cek versi:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+php -v
+composer -V
+node -v
+npm -v
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## Instalasi
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 1. Clone repositori
 
-## Code of Conduct
+```bash
+git clone https://github.com/eKyyTRY/kost-nyaman.git
+cd kost-nyaman
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 2. Pasang dependensi
 
-## Security Vulnerabilities
+```bash
+composer install
+npm install
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 3. Siapkan file environment
 
-## License
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 4. Pilih database
+
+**Opsi A — SQLite (paling cepat, tanpa server database)**
+
+```bash
+touch database/database.sqlite
+```
+
+Pastikan `.env` berisi:
+
+```env
+DB_CONNECTION=sqlite
+```
+
+**Opsi B — MySQL**
+
+Buat database terlebih dahulu:
+
+```bash
+mysql -u root -p -e "CREATE DATABASE \`manajemen-kost\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+```
+
+Lalu sesuaikan `.env`:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=manajemen-kost
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+### 5. Migrasi dan isi data awal
+
+```bash
+php artisan migrate --seed
+```
+
+Perintah ini membuat tabel, dua akun demo, dan satu properti contoh.
+
+### 6. Build aset frontend
+
+```bash
+npm run build
+```
+
+### 7. Jalankan
+
+```bash
+php artisan serve
+```
+
+Buka **http://127.0.0.1:8000**
+
+> Untuk pengembangan dengan hot reload, jalankan `npm run dev` di terminal terpisah.
+
+---
+
+## Akun demo
+
+Dibuat otomatis oleh `--seed`:
+
+| Peran | Email | Password |
+|---|---|---|
+| Pemilik kost | `owner@kost.test` | `password` |
+| Admin platform | `admin@kost.test` | `password` |
+
+Halaman masuk ada di `/admin/login`. Registrasi mandiri di `/admin/register` otomatis membuat akun **pemilik kost** beserta properti pertamanya.
+
+> Ganti password akun demo sebelum dipakai di server publik.
+
+---
+
+## Mengaktifkan Asisten AI
+
+Fitur chat memakai Groq (bukan xAI Grok). Tanpa API key, aplikasi tetap berjalan normal — widget hanya menampilkan pesan bahwa asisten belum aktif.
+
+1. Daftar di [console.groq.com](https://console.groq.com) — ada kuota gratis harian
+2. Buat API key di menu **API Keys**
+3. Isi `.env`:
+
+```env
+ASSISTANT_API_KEY=gsk_xxxxxxxxxxxxxxxx
+ASSISTANT_BASE_URL=https://api.groq.com/openai/v1
+ASSISTANT_MODEL=openai/gpt-oss-120b
+```
+
+4. Bersihkan cache konfigurasi:
+
+```bash
+php artisan config:clear
+```
+
+**Model lain yang tersedia:** `openai/gpt-oss-20b` (lebih ringan), `qwen/qwen3.8-27b`.
+
+**Batasan yang sudah dipasang:** maksimal 500 karakter per pesan, 15 pesan per menit per pengguna, riwayat 10 pesan terakhir, dan konteks hanya dari properti milik akun yang sedang masuk.
+
+---
+
+## Struktur proyek
+
+```
+app/
+├── Filament/
+│   ├── Auth/            Login & registrasi kustom
+│   ├── Dashboard.php    Dashboard dua wajah (admin / pemilik)
+│   ├── Pages/           Halaman laporan keuangan
+│   └── Resources/       Properti, kamar, kontrak, tagihan, dll.
+├── Livewire/
+│   └── KostChat.php     Komponen chat mengambang
+├── Models/              User, Property, Room, Contract, Payment, ...
+├── Services/
+│   └── KostAssistant.php  Integrasi Groq + penyusun konteks
+└── Support/
+    └── Access.php       Isolasi data per properti
+
+resources/
+├── css/filament/admin/theme.css   Tema panel & komponen chat
+├── views/landing.blade.php        Landing page
+├── views/filament/dashboard.blade.php
+└── views/livewire/kost-chat.blade.php
+
+docs/preview/            Gambar untuk README
+Presentasi-Sistem-Informasi-Kost.pptx
+```
+
+---
+
+## Pengujian
+
+```bash
+php artisan test
+```
+
+Hasil saat ini:
+
+```
+Tests:    34 passed (91 assertions)
+```
+
+Cakupan utama: isolasi data antar pemilik, penolakan akses admin ke halaman operasional, registrasi pemilik baru, dan alur asisten AI (termasuk penanganan API key yang ditolak).
+
+---
+
+## Troubleshooting
+
+| Gejala | Penyebab & solusi |
+|---|---|
+| Halaman 403 setelah login | `User` harus mengimplementasikan `FilamentUser`. Sudah ditangani — pastikan `composer dump-autoload` sudah dijalankan |
+| CSS/JS tidak muncul | Jalankan `npm run build`, lalu `php artisan optimize:clear` |
+| `Class "Database\Seeders\DatabaseSeeder" not found` | Jalankan `composer dump-autoload` |
+| Aset ter-load `http://` di belakang proxy/ngrok | Middleware `trustProxies` sudah aktif; pastikan `APP_URL` memakai `https://` |
+| Asisten membalas "API key tidak valid" | Cek ulang `ASSISTANT_API_KEY`, lalu `php artisan config:clear` |
+| Kuota AI habis (error 429) | Ganti ke `openai/gpt-oss-20b` atau tunggu reset kuota |
+
+---
+
+## Lisensi
+
+Dirilis di bawah [MIT License](https://opensource.org/licenses/MIT).
+
+Dibuat untuk tugas mata kuliah **Evaluasi Teknologi** — Program Studi Teknologi Rekayasa Internet, Politeknik Elektronika Negeri Surabaya.
+
+<div align="center">
+<sub>Nixon Kenji Susanto · Muhamad Rezky Ananda Putra · Radhitya Dhimas Ardyansyah</sub>
+</div>
