@@ -1,0 +1,1258 @@
+/* KostNyaman — Filament admin theme
+   Warm minimal, orange accent, soft cards. Plain CSS so it stays
+   compatible with the project's Tailwind 3 build. */
+
+:root {
+    --kost-cream: #f7f6f2;
+    --kost-ink: #111111;
+    --kost-line: #e8e6e1;
+    --kost-muted: #6b6b6b;
+    --kost-accent: #ff5a1f;
+    --kost-accent-soft: #fff1ea;
+}
+
+html.fi,
+body.fi-body {
+    background-color: var(--kost-cream) !important;
+}
+
+.fi-body {
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    color: var(--kost-ink);
+}
+
+/* Topbar */
+.fi-topbar {
+    background-color: rgba(247, 246, 242, 0.88) !important;
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--kost-line);
+    box-shadow: none !important;
+}
+
+.fi-topbar .fi-logo {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+/* Sidebar */
+.fi-sidebar {
+    background-color: transparent !important;
+}
+
+@media (min-width: 1024px) {
+    .fi-sidebar-nav {
+        margin: 12px;
+        padding: 10px;
+        background-color: #ffffff;
+        border: 1px solid var(--kost-line);
+        border-radius: 24px;
+        box-shadow: 0 10px 30px rgba(17, 17, 17, 0.04);
+    }
+}
+
+.fi-sidebar-item-btn {
+    border-radius: 9999px;
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background-color: var(--kost-accent-soft) !important;
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon,
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label {
+    color: var(--kost-accent) !important;
+}
+
+/* Cards, sections, tables */
+.fi-section,
+.fi-ta-ctn,
+.fi-wi-stats-overview-stat,
+.fi-wi-chart {
+    background-color: #ffffff;
+    border: 1px solid var(--kost-line) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 10px 30px rgba(17, 17, 17, 0.04) !important;
+}
+
+.fi-ta-ctn {
+    overflow: hidden;
+}
+
+.fi-ta-header-cell {
+    background-color: #fbfaf7;
+}
+
+.fi-ta-header-cell-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--kost-muted);
+}
+
+/* Stat cards */
+.fi-wi-stats-overview-stat {
+    padding: 1.25rem 1.4rem;
+}
+
+.fi-wi-stats-overview-stat-value {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.fi-wi-stats-overview-stat-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--kost-muted);
+}
+
+/* Buttons and inputs */
+.fi-btn {
+    border-radius: 9999px;
+}
+
+.fi-input-wrp {
+    border-radius: 14px;
+}
+
+/* Badges */
+.fi-badge {
+    border-radius: 9999px;
+}
+
+/* Page headings */
+.fi-header-heading {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+/* Auth (login & register) — split layout */
+.fi-simple-layout.kost-auth {
+    display: block;
+    background-color: var(--kost-cream);
+    background-image: none;
+}
+
+.kost-auth__shell {
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: 100vh;
+}
+
+.kost-auth__aside {
+    position: relative;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.5rem;
+    overflow: hidden;
+    padding: 3rem 3.25rem;
+    background-color: var(--kost-ink);
+    color: #ffffff;
+}
+
+.kost-auth__aside::before,
+.kost-auth__aside::after {
+    content: '';
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(90px);
+    pointer-events: none;
+}
+
+.kost-auth__aside::before {
+    top: -80px;
+    right: -60px;
+    width: 320px;
+    height: 320px;
+    background: rgba(255, 90, 31, 0.55);
+}
+
+.kost-auth__aside::after {
+    bottom: -90px;
+    left: -70px;
+    width: 260px;
+    height: 260px;
+    background: rgba(255, 193, 7, 0.25);
+}
+
+.kost-auth__brand,
+.kost-auth__pitch,
+.kost-auth__stats {
+    position: relative;
+    z-index: 1;
+}
+
+.kost-auth__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.kost-auth__mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background-color: var(--kost-accent);
+    color: #ffffff;
+}
+
+.kost-auth__mark svg {
+    width: 20px;
+    height: 20px;
+}
+
+.kost-auth__brand-name {
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.kost-auth__dot {
+    color: var(--kost-accent);
+}
+
+.kost-auth__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.kost-auth__eyebrow-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background-color: var(--kost-accent);
+}
+
+.kost-auth__title {
+    margin: 1.25rem 0 0;
+    font-size: clamp(2.4rem, 4vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.03;
+    letter-spacing: -0.04em;
+    color: #ffffff;
+}
+
+.kost-auth__title span {
+    color: var(--kost-accent);
+}
+
+.kost-auth__desc {
+    margin: 1.25rem 0 0;
+    max-width: 24rem;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.kost-auth__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.kost-auth__list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.kost-auth__check {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+    border-radius: 9999px;
+    background-color: rgba(255, 90, 31, 0.18);
+    color: var(--kost-accent);
+}
+
+.kost-auth__check svg {
+    width: 11px;
+    height: 11px;
+}
+
+.kost-auth__stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.kost-auth__stat-label {
+    display: block;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.kost-auth__stat-value {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+}
+
+.kost-auth__main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: safe center;
+    min-height: 100vh;
+    padding: 2.5rem 1.25rem;
+    background-color: var(--kost-cream);
+}
+
+.kost-auth .fi-simple-main {
+    width: 100%;
+    max-width: 26rem;
+    padding: 2.25rem;
+    background-color: #ffffff;
+    border: 1px solid var(--kost-line);
+    border-radius: 24px;
+    box-shadow: 0 24px 70px rgba(17, 17, 17, 0.08);
+}
+
+.kost-auth .fi-simple-header {
+    align-items: flex-start;
+    text-align: left;
+}
+
+.kost-auth .fi-simple-header-heading {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.kost-auth .fi-simple-header-subheading {
+    font-size: 0.85rem;
+    color: var(--kost-muted);
+}
+
+.kost-auth .fi-simple-header-subheading a {
+    font-weight: 700;
+    color: var(--kost-accent);
+    text-decoration: none;
+}
+
+.kost-auth .fi-btn {
+    height: 2.9rem;
+    font-weight: 700;
+}
+
+.kost-auth .fi-fo-field-wrp-label label {
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.kost-auth__foot {
+    margin: 1.25rem 0 0;
+    font-size: 11px;
+    text-align: center;
+    color: var(--kost-muted);
+}
+
+.kost-auth__foot a {
+    font-weight: 700;
+    color: var(--kost-ink);
+    text-decoration: none;
+}
+
+@media (min-width: 1024px) {
+    .kost-auth__shell {
+        grid-template-columns: 1.05fr 0.95fr;
+    }
+
+    .kost-auth__aside {
+        display: flex;
+    }
+
+    .kost-auth .fi-simple-header .fi-logo {
+        display: none;
+    }
+
+    .kost-auth__main {
+        padding: 3rem 2.5rem;
+    }
+}
+
+/* Laporan keuangan */
+.kost-report-filter {
+    margin-bottom: 1.5rem;
+}
+
+.kost-report-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .kost-report-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.kost-stat-card {
+    padding: 1.5rem;
+    background-color: #ffffff;
+    border: 1px solid var(--kost-line);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(17, 17, 17, 0.04);
+}
+
+.kost-stat-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--kost-muted);
+}
+
+.kost-stat-value {
+    margin-top: 0.5rem;
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.kost-stat-value-success {
+    color: #16a34a;
+}
+
+.kost-stat-value-danger {
+    color: #dc2626;
+}
+
+.kost-stat-value-info {
+    color: #2563eb;
+}
+
+.kost-stat-value-warning {
+    color: #d97706;
+}
+
+/* ============================================================
+   Dashboard — mengikuti bahasa visual landing page
+   ============================================================ */
+
+.kost-dash {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Hero */
+.kost-dash__hero {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    overflow: hidden;
+    padding: 1.85rem 2rem;
+    background-color: #ffffff;
+    border: 1px solid var(--kost-line);
+    border-radius: 26px;
+    box-shadow: 0 18px 50px rgba(17, 17, 17, 0.05);
+}
+
+.kost-dash__hero::after {
+    content: '';
+    position: absolute;
+    top: -90px;
+    right: -60px;
+    width: 240px;
+    height: 240px;
+    border-radius: 9999px;
+    background: rgba(255, 90, 31, 0.10);
+    filter: blur(50px);
+    pointer-events: none;
+}
+
+.kost-dash__hero-text {
+    position: relative;
+    z-index: 1;
+}
+
+.kost-dash__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--kost-muted);
+}
+
+.kost-dash__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background-color: var(--kost-accent);
+}
+
+.kost-dash__title {
+    margin: 0.55rem 0 0;
+    font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+    color: var(--kost-ink);
+}
+
+.kost-dash__title span {
+    color: var(--kost-accent);
+}
+
+.kost-dash__subtitle {
+    margin: 0.55rem 0 0;
+    max-width: 34rem;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--kost-muted);
+}
+
+.kost-dash__actions {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+/* Buttons */
+.kost-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.7rem 1.15rem;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.kost-btn svg {
+    width: 15px;
+    height: 15px;
+}
+
+.kost-btn--accent {
+    background-color: var(--kost-accent);
+    color: #ffffff;
+    box-shadow: 0 12px 26px rgba(255, 90, 31, 0.24);
+}
+
+.kost-btn--accent:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 16px 32px rgba(255, 90, 31, 0.28);
+}
+
+.kost-btn--ghost {
+    background-color: #ffffff;
+    border: 1px solid var(--kost-line);
+    color: var(--kost-ink);
+}
+
+.kost-btn--ghost:hover {
+    border-color: var(--kost-ink);
+}
+
+/* KPI */
+.kost-kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.kost-kpi {
+    position: relative;
+    overflow: hidden;
+    padding: 1.4rem 1.5rem;
+    background-color: #ffffff;
+    border: 1px solid var(--kost-line);
+    border-radius: 22px;
+    box-shadow: 0 12px 34px rgba(17, 17, 17, 0.04);
+}
+
+.kost-kpi__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.kost-kpi__label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--kost-muted);
+}
+
+.kost-kpi__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    background-color: var(--kost-accent-soft);
+    color: var(--kost-accent);
+}
+
+.kost-kpi__icon svg {
+    width: 17px;
+    height: 17px;
+}
+
+.kost-kpi__value {
+    margin: 0.95rem 0 0;
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--kost-ink);
+}
+
+.kost-kpi__meta {
+    margin: 0.4rem 0 0;
+    font-size: 0.72rem;
+    color: var(--kost-muted);
+}
+
+.kost-kpi--dark {
+    background-color: var(--kost-ink);
+    border-color: var(--kost-ink);
+}
+
+.kost-kpi--dark .kost-kpi__label {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.kost-kpi--dark .kost-kpi__value {
+    color: #ffffff;
+}
+
+.kost-kpi--dark .kost-kpi__meta {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.kost-kpi--dark .kost-kpi__icon {
+    background-color: rgba(255, 90, 31, 0.18);
+    color: var(--kost-accent);
+}
+
+/* Grid + card */
+.kost-dash__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+.kost-card {
+    padding: 1.5rem;
+    background-color: #ffffff;
+    border: 1px solid var(--kost-line);
+    border-radius: 24px;
+    box-shadow: 0 12px 34px rgba(17, 17, 17, 0.04);
+}
+
+.kost-card__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.1rem;
+}
+
+.kost-card__title {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--kost-ink);
+}
+
+.kost-card__hint {
+    margin: 0.25rem 0 0;
+    font-size: 0.75rem;
+    color: var(--kost-muted);
+}
+
+.kost-card__link {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--kost-accent);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.kost-card__link:hover {
+    text-decoration: underline;
+}
+
+/* Chart */
+.kost-legend {
+    display: flex;
+    gap: 0.9rem;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--kost-muted);
+    white-space: nowrap;
+}
+
+.kost-legend i {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 0.35rem;
+    border-radius: 3px;
+}
+
+.kost-legend__in {
+    background-color: var(--kost-accent);
+}
+
+.kost-legend__out {
+    background-color: #e4dccb;
+}
+
+.kost-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.9rem;
+    height: 190px;
+}
+
+.kost-chart__col {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.45rem;
+    height: 100%;
+}
+
+.kost-chart__bars {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0.3rem;
+    height: 100%;
+}
+
+.kost-chart__bar {
+    width: 40%;
+    min-height: 4px;
+    border-radius: 8px 8px 4px 4px;
+    transition: height 0.4s ease;
+}
+
+.kost-chart__bar--in {
+    background-color: var(--kost-accent);
+}
+
+.kost-chart__bar--out {
+    background-color: #e4dccb;
+}
+
+.kost-chart__label {
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--kost-muted);
+}
+
+/* Property rows */
+.kost-prop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    border-top: 1px solid var(--kost-line);
+}
+
+.kost-prop:first-of-type {
+    border-top: 0;
+}
+
+.kost-prop__name {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--kost-ink);
+}
+
+.kost-prop__meta {
+    margin: 0.15rem 0 0;
+    font-size: 0.72rem;
+    color: var(--kost-muted);
+}
+
+.kost-prop__bar {
+    width: 120px;
+    height: 6px;
+    margin-top: 0.45rem;
+    overflow: hidden;
+    border-radius: 9999px;
+    background-color: var(--kost-line);
+}
+
+.kost-prop__bar i {
+    display: block;
+    height: 100%;
+    border-radius: 9999px;
+    background-color: var(--kost-accent);
+}
+
+.kost-prop__amount {
+    text-align: right;
+}
+
+.kost-prop__amount strong {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--kost-ink);
+}
+
+.kost-prop__amount span {
+    font-size: 0.68rem;
+    color: var(--kost-muted);
+}
+
+/* Tasks */
+.kost-task {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--kost-line);
+}
+
+.kost-task:first-of-type {
+    border-top: 0;
+}
+
+.kost-task__dot {
+    flex: 0 0 auto;
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background-color: var(--kost-accent);
+}
+
+.kost-task__label {
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--kost-ink);
+}
+
+.kost-task__hint {
+    margin: 0.1rem 0 0;
+    font-size: 0.7rem;
+    color: var(--kost-muted);
+}
+
+.kost-task__value {
+    margin-left: auto;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--kost-ink);
+}
+
+/* Invoice rows */
+.kost-row {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.8rem 0;
+    border-top: 1px solid var(--kost-line);
+}
+
+.kost-row:first-of-type {
+    border-top: 0;
+}
+
+.kost-row__avatar {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background-color: var(--kost-accent-soft);
+    color: var(--kost-accent);
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.kost-row__main {
+    flex: 1;
+    min-width: 0;
+}
+
+.kost-row__name {
+    margin: 0;
+    overflow: hidden;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--kost-ink);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.kost-row__meta {
+    margin: 0.1rem 0 0;
+    font-size: 0.72rem;
+    color: var(--kost-muted);
+}
+
+.kost-row__amount {
+    text-align: right;
+}
+
+.kost-row__amount strong {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--kost-ink);
+}
+
+.kost-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.55rem;
+    border-radius: 9999px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.kost-pill--warn {
+    background-color: #fff7e6;
+    color: #b45309;
+}
+
+.kost-pill--danger {
+    background-color: #feecec;
+    color: #b91c1c;
+}
+
+.kost-pill--muted {
+    background-color: #f4f2ed;
+    color: var(--kost-muted);
+}
+
+.kost-empty {
+    padding: 2rem 1rem;
+    font-size: 0.85rem;
+    text-align: center;
+    color: var(--kost-muted);
+}
+
+@media (min-width: 768px) {
+    .kost-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1280px) {
+    .kost-kpi-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .kost-dash__grid {
+        grid-template-columns: 1.4fr 0.6fr;
+    }
+}
+
+/* ============================================================
+   Asisten Kost — chat mengambang (Grok / xAI)
+   ============================================================ */
+
+.kost-chat {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 9999;
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+.kost-chat__launcher {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border: 0;
+    border-radius: 9999px;
+    background-color: var(--kost-ink);
+    color: #ffffff;
+    box-shadow: 0 16px 40px rgba(17, 17, 17, 0.28);
+    cursor: pointer;
+    transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.kost-chat__launcher:hover {
+    transform: translateY(-2px);
+    background-color: var(--kost-accent);
+}
+
+.kost-chat__launcher svg {
+    width: 24px;
+    height: 24px;
+}
+
+.kost-chat__dot {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 9px;
+    height: 9px;
+    border-radius: 9999px;
+    background-color: var(--kost-accent);
+    box-shadow: 0 0 0 2px var(--kost-ink);
+}
+
+.kost-chat__launcher:hover .kost-chat__dot {
+    background-color: #ffffff;
+    box-shadow: 0 0 0 2px var(--kost-accent);
+}
+
+.kost-chat__panel {
+    display: flex;
+    flex-direction: column;
+    width: min(370px, calc(100vw - 32px));
+    height: min(540px, calc(100vh - 120px));
+    overflow: hidden;
+    background-color: #ffffff;
+    border: 1px solid var(--kost-line);
+    border-radius: 24px;
+    box-shadow: 0 28px 80px rgba(17, 17, 17, 0.20);
+}
+
+.kost-chat__head {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.9rem 1rem;
+    background-color: var(--kost-ink);
+    color: #ffffff;
+}
+
+.kost-chat__avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background-color: var(--kost-accent);
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.kost-chat__identity {
+    flex: 1;
+    min-width: 0;
+}
+
+.kost-chat__title {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.kost-chat__status {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0.15rem 0 0;
+    font-size: 0.68rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.kost-chat__status span {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background-color: #22c55e;
+}
+
+.kost-chat__close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 9999px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.kost-chat__close:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.kost-chat__close svg {
+    width: 14px;
+    height: 14px;
+}
+
+.kost-chat__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column-reverse;
+    gap: 0.6rem;
+    padding: 1rem;
+    overflow-y: auto;
+    background-color: var(--kost-cream);
+    scrollbar-width: thin;
+}
+
+.kost-chat__msg {
+    max-width: 85%;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.8rem;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    word-break: break-word;
+    border-radius: 16px;
+}
+
+.kost-chat__msg--assistant {
+    align-self: flex-start;
+    background-color: #ffffff;
+    border: 1px solid var(--kost-line);
+    border-bottom-left-radius: 6px;
+    color: var(--kost-ink);
+}
+
+.kost-chat__msg--user {
+    align-self: flex-end;
+    background-color: var(--kost-accent);
+    border-bottom-right-radius: 6px;
+    color: #ffffff;
+}
+
+.kost-chat__typing {
+    align-self: flex-start;
+    padding: 0.3rem 0.2rem;
+    font-size: 0.7rem;
+    color: var(--kost-muted);
+}
+
+.kost-chat__error {
+    margin: 0;
+    padding: 0.45rem 1rem;
+    font-size: 0.72rem;
+    color: #b91c1c;
+    background-color: #feecec;
+}
+
+.kost-chat__form {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem;
+    background-color: #ffffff;
+    border-top: 1px solid var(--kost-line);
+}
+
+.kost-chat__form input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.8rem;
+    color: var(--kost-ink);
+    background-color: var(--kost-cream);
+    border: 1px solid var(--kost-line);
+    border-radius: 9999px;
+    outline: none;
+}
+
+.kost-chat__form input:focus {
+    background-color: #ffffff;
+    border-color: var(--kost-accent);
+}
+
+.kost-chat__form button {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 9999px;
+    background-color: var(--kost-accent);
+    color: #ffffff;
+    cursor: pointer;
+    transition: opacity 0.18s ease;
+}
+
+.kost-chat__form button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.kost-chat__form button svg {
+    width: 16px;
+    height: 16px;
+}
+
+@media (max-width: 640px) {
+    .kost-chat {
+        right: 14px;
+        bottom: 14px;
+    }
+
+    .kost-chat__panel {
+        height: min(70vh, 520px);
+    }
+}
