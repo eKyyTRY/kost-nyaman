@@ -147,6 +147,8 @@ Pastikan `.env` berisi:
 DB_CONNECTION=sqlite
 ```
 
+Biarkan `DB_DATABASE` kosong atau dikomentari — Laravel otomatis memakai `database/database.sqlite`.
+
 **Opsi B — MySQL**
 
 Buat database terlebih dahulu:
@@ -155,7 +157,7 @@ Buat database terlebih dahulu:
 mysql -u root -p -e "CREATE DATABASE \`manajemen-kost\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 ```
 
-Lalu sesuaikan `.env`:
+Lalu sesuaikan `.env` (baris `DB_*` di `.env.example` masih dikomentari — hapus tanda `#`):
 
 ```env
 DB_CONNECTION=mysql
