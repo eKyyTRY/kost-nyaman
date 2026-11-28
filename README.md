@@ -9,7 +9,7 @@ Dengan asisten AI yang menjawab pertanyaan dari data kost Anda sendiri.
 [![Filament](https://img.shields.io/badge/Filament-5-FDAE4B?style=flat-square)](https://filamentphp.com)
 [![PHP](https://img.shields.io/badge/PHP-8.3+-777BB4?style=flat-square&logo=php&logoColor=white)](https://php.net)
 [![Tailwind](https://img.shields.io/badge/Tailwind-3-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![Tests](https://img.shields.io/badge/tests-34%20passed-2EA043?style=flat-square)](#pengujian)
+[![Tests](https://img.shields.io/badge/tests-57%20passed-2EA043?style=flat-square)](#pengujian)
 
 </div>
 
@@ -68,6 +68,7 @@ Masalah yang diselesaikan sederhana: pemilik kost biasanya mencatat penghuni di 
 - Analytics mart dipisah dari tabel transaksi dan diisi job terjadwal `analytics:build`
 - Jejak audit dan bukti pembayaran memakai hash-chain SHA-256, bukan blockchain publik
 - Asisten AI dibatasi per properti, dengan rate limit dan validasi panjang pesan
+- Ikon brand (rumah oranye) tersedia dalam SVG, ICO multi-size, dan apple-touch-icon — dipakai konsisten di landing page, panel admin, dan portal penyewa
 - 57 test otomatis, termasuk test isolasi data penyewa, verifikasi rantai audit, dan test yang memastikan admin ditolak di seluruh halaman operasional
 
 ---
@@ -235,6 +236,8 @@ Dibuat otomatis oleh `--seed`:
 
 Halaman masuk ada di `/admin/login`. Registrasi mandiri di `/admin/register` otomatis membuat akun **pemilik kost** beserta properti pertamanya.
 
+Seeder juga menyiapkan satu penghuni contoh (**Budi Santoso**) dengan kontrak aktif dan tagihan bulan berjalan. Untuk mencoba portal penyewa, masuk sebagai pemilik, buka menu **Penghuni**, lalu jalankan aksi **Buat akun** pada Budi Santoso — nomor HP dan password yang diisi dipakai untuk masuk di `/penyewa/kost-nyaman/masuk`. Pemilik dapat menyalin tautan login lewat aksi **Link Login**.
+
 > Ganti password akun demo sebelum dipakai di server publik.
 
 ---
@@ -269,25 +272,39 @@ php artisan config:clear
 
 ```
 app/
+├── Console/Commands/    analytics:build — pembangun mart analitik
 ├── Filament/
+│   ├── Actions/         Buat akun penyewa, link login, aktif/nonaktif akun
 │   ├── Auth/            Login & registrasi kustom
 │   ├── Dashboard.php    Dashboard dua wajah (admin / pemilik)
-│   ├── Pages/           Halaman laporan keuangan
-│   └── Resources/       Properti, kamar, kontrak, tagihan, dll.
+│   ├── Pages/           Analitik, Simulasi Twin, laporan keuangan
+│   └── Resources/       Properti, kamar, kontrak, tagihan, audit log, dll.
+├── Http/Controllers/
+│   ├── Penyewa/         Login & portal penyewa
+│   └── PaymentProofVerificationController.php
 ├── Livewire/
 │   └── KostChat.php     Komponen chat mengambang
-├── Models/              User, Property, Room, Contract, Payment, ...
+├── Models/              User, Property, Room, Contract, Payment, AuditLog, ...
+├── Observers/           Pencatat audit log otomatis
 ├── Services/
-│   └── KostAssistant.php  Integrasi Groq + penyusun konteks
+│   ├── KostAssistant.php        Integrasi Groq + penyusun konteks
+│   ├── AnalyticsMart.php        Agregasi fact_* per periode
+│   ├── DigitalTwin.php          Simulasi what-if 12 bulan
+│   ├── AuditLogger.php          Rantai hash SHA-256
+│   ├── PaymentProofService.php  Hash & verifikasi bukti bayar
+│   └── TenantAccount.php        Pembuatan akun penyewa
 └── Support/
     └── Access.php       Isolasi data per properti
 
 resources/
-├── css/filament/admin/theme.css   Tema panel & komponen chat
-├── views/landing.blade.php        Landing page
+├── css/filament/admin/theme.css      Tema panel & komponen chat
+├── views/landing.blade.php           Landing page
+├── views/penyewa/                    Portal penyewa
+├── views/verifikasi/bukti.blade.php  Verifikasi bukti publik
 ├── views/filament/dashboard.blade.php
 └── views/livewire/kost-chat.blade.php
 
+public/favicon.svg, favicon.ico, apple-touch-icon.png   Ikon brand
 docs/preview/            Gambar untuk README
 Presentasi-Sistem-Informasi-Kost.pptx
 ```
@@ -303,10 +320,10 @@ php artisan test
 Hasil saat ini:
 
 ```
-Tests:    34 passed (91 assertions)
+Tests:    57 passed (179 assertions)
 ```
 
-Cakupan utama: isolasi data antar pemilik, penolakan akses admin ke halaman operasional, registrasi pemilik baru, dan alur asisten AI (termasuk penanganan API key yang ditolak).
+Cakupan utama: isolasi data antar pemilik dan antar penyewa, penolakan akses admin ke seluruh halaman operasional, registrasi pemilik baru, alur asisten AI (termasuk penanganan API key yang ditolak), rantai hash audit beserta deteksi manipulasi, pembangunan mart analitik, simulasi digital twin, serta verifikasi bukti pembayaran.
 
 ---
 
