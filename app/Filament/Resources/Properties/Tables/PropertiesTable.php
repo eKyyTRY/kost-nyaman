@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Properties\Tables;
 
+use App\Filament\Actions\TenantLoginLinkAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -47,6 +48,7 @@ class PropertiesTable
                     ]),
             ])
             ->recordActions([
+                TenantLoginLinkAction::make(),
                 EditAction::make(),
             ])
             ->toolbarActions([

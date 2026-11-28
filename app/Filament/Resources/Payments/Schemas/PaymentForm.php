@@ -64,6 +64,7 @@ class PaymentForm
                     ->label('Status')
                     ->options([
                         'belum_lunas' => 'Belum Lunas',
+                        'menunggu_verifikasi' => 'Menunggu Verifikasi',
                         'lunas' => 'Lunas',
                         'terlambat' => 'Terlambat',
                         'batal' => 'Batal',

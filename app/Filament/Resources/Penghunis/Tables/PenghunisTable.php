@@ -2,6 +2,10 @@
 
 namespace App\Filament\Resources\Penghunis\Tables;
 
+use App\Filament\Actions\TenantAccountAction;
+use App\Filament\Actions\TenantAccountStatusAction;
+use App\Filament\Actions\TenantLoginLinkAction;
+use App\Models\Penghuni;
 use App\Models\Property;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
@@ -52,6 +56,15 @@ class PenghunisTable
                         default => $state,
                     })
                     ->searchable(),
+                TextColumn::make('user_id')
+                    ->label('Akun Portal')
+                    ->badge()
+                    ->formatStateUsing(fn ($state, Penghuni $record): string => $record->user === null
+                        ? 'Belum ada'
+                        : ($record->user->is_active === false ? 'Nonaktif' : 'Aktif'))
+                    ->color(fn ($state, Penghuni $record): string => $record->user === null
+                        ? 'gray'
+                        : ($record->user->is_active === false ? 'danger' : 'success')),
             ])
             ->filters([
                 SelectFilter::make('status')
@@ -74,6 +87,9 @@ class PenghunisTable
                     )),
             ])
             ->recordActions([
+                TenantAccountAction::make(),
+                TenantAccountStatusAction::make(),
+                TenantLoginLinkAction::make(),
                 EditAction::make(),
             ])
             ->toolbarActions([

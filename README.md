@@ -52,28 +52,56 @@ Masalah yang diselesaikan sederhana: pemilik kost biasanya mencatat penghuni di 
 | **Pengeluaran** | Biaya operasional per properti |
 | **Keluhan & perbaikan** | Keluhan penghuni diubah menjadi tiket kerja |
 | **Laporan keuangan** | Pemasukan, pengeluaran, dan laba bersih otomatis |
+| **Portal penyewa** | Login ber-branding per kost, lihat tagihan, unggah bukti bayar, dan kirim keluhan. Pemilik bisa menyalin link login dari menu Penghuni atau Properti |
+| **Analitik** | Tabel mart okupansi, pemasukan, dan piutang; tren 6 bulan dan ARPU per kamar |
+| **Digital twin** | Simulasi what-if 12 bulan (sewa, kamar, okupansi) dan riwayat skenario |
+| **Jejak audit** | Log tamper-evident dengan verifikasi rantai hash |
+| **Verifikasi bukti** | Halaman publik untuk memeriksa hash bukti pembayaran |
 | **Asisten AI** | Chat mengambang yang menjawab dari ringkasan data properti |
 
 **Sorotan teknis**
 
 - Isolasi data per pemilik kost lewat pivot `property_user` — satu pemilik tidak pernah melihat properti milik orang lain
-- Dua peran terpisah: admin platform dan pemilik kost, dengan menu yang berbeda
+- Tiga peran terpisah: admin platform, pemilik kost, dan penyewa, dengan menu yang berbeda
 - Dashboard berbeda isi untuk tiap peran (admin: statistik platform, pemilik: keuangan)
+- Akun penyewa dibuat pemilik dengan nomor HP dan password langsung; penyewa tidak bisa mendaftar sendiri
+- Analytics mart dipisah dari tabel transaksi dan diisi job terjadwal `analytics:build`
+- Jejak audit dan bukti pembayaran memakai hash-chain SHA-256, bukan blockchain publik
 - Asisten AI dibatasi per properti, dengan rate limit dan validasi panjang pesan
-- 34 test otomatis, termasuk test yang memastikan admin ditolak di seluruh halaman operasional
+- 57 test otomatis, termasuk test isolasi data penyewa, verifikasi rantai audit, dan test yang memastikan admin ditolak di seluruh halaman operasional
 
 ---
 
 ## Peran & hak akses
 
-| | Admin platform | Pemilik kost |
-|---|:---:|:---:|
-| Dashboard platform | Ya | Tidak |
-| Kelola akun pemilik kost | Ya | Tidak |
-| Properti, kamar, kontrak | Tidak | Ya (miliknya) |
-| Tagihan, pengeluaran, laporan | Tidak | Ya (miliknya) |
-| Keluhan & perbaikan | Tidak | Ya (miliknya) |
-| Asisten AI | Ya (statistik platform) | Ya (miliknya) |
+| | Admin platform | Pemilik kost | Penyewa |
+|---|:---:|:---:|:---:|
+| Dashboard platform | Ya | Tidak | Tidak |
+| Kelola akun pemilik kost | Ya | Tidak | Tidak |
+| Properti, kamar, kontrak | Tidak | Ya (miliknya) | Tidak |
+| Tagihan, pengeluaran, laporan | Tidak | Ya (miliknya) | Tidak |
+| Keluhan & perbaikan | Tidak | Ya (miliknya) | Tidak |
+| Portal penyewa | Tidak | Tidak | Ya (datanya sendiri) |
+| Asisten AI | Ya (statistik platform) | Ya (miliknya) | Tidak |
+
+---
+
+## Tiga pilar teknologi
+
+| Pilar | Implementasi |
+|---|---|
+| **Intelligent** | Asisten AI yang menjawab dari ringkasan data properti |
+| **Data** | `fact_occupancy`, `fact_revenue`, `fact_receivables`, halaman Analitik, dan Digital Twin |
+| **Security** | RBAC per properti, `audit_logs` hash-chain, `payment_proofs`, dan halaman verifikasi publik |
+
+Data menyiapkan fakta di mart, Intelligent mengolahnya menjadi jawaban/skenario, Security memastikan fakta tetap sah dan tidak berubah diam-diam.
+
+**Perintah terkait**
+
+```bash
+php artisan analytics:build 2026-11   # bangun ulang mart satu periode
+php artisan schedule:run              # jalankan job harian (produksi: cron)
+```
 
 ---
 
@@ -86,6 +114,8 @@ Masalah yang diselesaikan sederhana: pemilik kost biasanya mencatat penghuni di 
 | Frontend | Tailwind CSS 3, Vite 8, Alpine.js |
 | Database | MySQL 8 / MariaDB 10.4+ (SQLite untuk mencoba cepat) |
 | AI | Groq API — model `openai/gpt-oss-120b` |
+| Analitik | Tabel `fact_*` + Laravel Scheduler |
+| Keamanan | Hash-chain SHA-256 untuk audit log dan bukti bayar |
 | Pengujian | PHPUnit 12 |
 
 ---
