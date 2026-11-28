@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ config('kost.name') }} — Dashboard Pengelolaan Kost</title>
     <meta name="description" content="Satu dashboard untuk pemilik kost: kamar, kontrak sewa, tagihan, keluhan, dan laba bersih. Tanpa buku catatan, tanpa spreadsheet.">
+    <x-favicon />
     @vite('resources/css/app.css')
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

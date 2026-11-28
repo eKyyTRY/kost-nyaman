@@ -38,6 +38,7 @@ class AdminPanelProvider extends PanelProvider
             ->login(Login::class)
             ->registration(Register::class)
             ->brandName(new HtmlString(e(config('kost.name', 'KostNyaman')).'<span style="color:#FF5A1F">.</span>'))
+            ->favicon(asset('favicon.ico'))
             ->darkMode(false)
             ->colors([
                 'primary' => Color::Orange,

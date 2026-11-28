@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="KostNyaman">
+    <rect width="64" height="64" rx="14.4" fill="#FF5A1F"/>
+    <g fill="none" stroke="#FFFFFF" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(32 32) scale(2.4178) translate(-12 -11.5)">
+        <path d="M3 11.5 12 4l9 7.5"/>
+        <path d="M5.5 10v9h13v-9"/>
+    </g>
+</svg>
